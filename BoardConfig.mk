@@ -21,7 +21,7 @@ include device/sony/shinano-common/BoardConfigCommon.mk
 DEVICE_PATH := device/sony/z3
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := z3
+TARGET_OTA_ASSERT_DEVICE := z3,leo,D6603,D6653
 
 # Kernel properties
 TARGET_KERNEL_CONFIG := lineageos_shinano_leo_defconfig
@@ -38,3 +38,4 @@ BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
 
 # Inherit from proprietary files
 include vendor/sony/z3/BoardConfigVendor.mk
+BOARD_KERNEL_SEPARATED_DTB := false

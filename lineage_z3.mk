@@ -14,11 +14,19 @@
 # limitations under the License.
 #
 
+# Root/insecure adb during boot: bring-up builds only, never in a user (release) build
+ifneq ($(TARGET_BUILD_VARIANT),user)
+WITH_ADB_INSECURE := true
+endif
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from z3 device
 $(call inherit-product, device/sony/z3/z3.mk)
+
+# Disable Aperture (HAL3 only); use Camera2 for HAL1
+PRODUCT_NO_CAMERA := true
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
@@ -31,7 +39,11 @@ PRODUCT_MANUFACTURER := Sony
 
 PRODUCT_GMS_CLIENTID_BASE := android-sony
 
-PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="D6603-user 6.0.1 23.5.A.1.291 2769308465 release-keys"
+# PRODUCT_BUILD_PROP_OVERRIDES += \
+#     PRIVATE_BUILD_DESC="D6603-user 6.0.1 23.5.A.1.291 2769308465 release-keys"
 
 BUILD_FINGERPRINT := Sony/D6603/D6603:6.0.1/23.5.A.1.291/2769308465:user/release-keys
+
+# Disable compressed APEX for Linux 3.4 loopback mounting
+PRODUCT_COMPRESSED_APEX := false
+OVERRIDE_PRODUCT_COMPRESSED_APEX := false

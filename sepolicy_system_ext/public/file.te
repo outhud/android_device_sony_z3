@@ -1,0 +1,2 @@
+# The vendor genfs rule and platform-private storaged share this type.
+type sysfs_disk_stat, fs_type, sysfs_type;

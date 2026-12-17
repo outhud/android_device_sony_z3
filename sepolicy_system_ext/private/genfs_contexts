@@ -1,0 +1,1 @@
+genfscon proc /device-tree/firmware/android/compatible u:object_r:proc_leo_dt_compatible:s0

@@ -1,0 +1,8 @@
+# 3.4 uses ashmem instead of memfd during the short-lived ART JIT setup.
+allow system_server_startup ashmem_libcutils_device:chr_file execute;
+allow storaged sysfs_disk_stat:file { open getattr read };
+get_prop(mediacodeclist_generator, media_config_prop)
+
+# The 3.4 device tree appears in proc. Only expose the fstab compatibility key.
+type proc_leo_dt_compatible, proc_type, fs_type;
+allow { kcmdlinectrl misctrl init vold } proc_leo_dt_compatible:file { getattr open read };

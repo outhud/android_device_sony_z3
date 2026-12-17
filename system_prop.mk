@@ -55,3 +55,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.pan.nap.enabled=true \
     bluetooth.profile.pan.panu.enabled=true \
     bluetooth.profile.pbap.server.enabled=true
+
+# LineageOS Updater: release feed in the lineage-z3 repository
+PRODUCT_SYSTEM_PROPERTIES += \
+    lineage.updater.uri=https://raw.githubusercontent.com/outhud/lineage-z3/main/updates/{device}.json

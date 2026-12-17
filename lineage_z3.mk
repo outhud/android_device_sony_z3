@@ -14,8 +14,8 @@
 # limitations under the License.
 #
 
-# Root/insecure adb during boot: bring-up builds only, never in a user (release) build
-ifneq ($(TARGET_BUILD_VARIANT),user)
+# adb without authorization: only for test builds made with Z3_DEBUG_BUILD=true, never for release builds
+ifeq ($(Z3_DEBUG_BUILD),true)
 WITH_ADB_INSECURE := true
 endif
 

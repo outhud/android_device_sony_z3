@@ -38,3 +38,20 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # USB path
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.usb.pid_suffix=1BA
+
+# Bluetooth: since Android 13 the Bluetooth app starts only the profiles enabled here
+# (without them only GATT and hearing aid ran, so headphones paired but never connected)
+PRODUCT_VENDOR_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.asha.central.enabled=true \
+    bluetooth.profile.avrcp.target.enabled=true \
+    bluetooth.profile.bas.client.enabled=true \
+    bluetooth.profile.gatt.enabled=true \
+    bluetooth.profile.hfp.ag.enabled=true \
+    bluetooth.profile.hid.device.enabled=true \
+    bluetooth.profile.hid.host.enabled=true \
+    bluetooth.profile.map.server.enabled=true \
+    bluetooth.profile.opp.enabled=true \
+    bluetooth.profile.pan.nap.enabled=true \
+    bluetooth.profile.pan.panu.enabled=true \
+    bluetooth.profile.pbap.server.enabled=true

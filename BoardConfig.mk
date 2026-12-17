@@ -35,6 +35,9 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 12656294912
 
 # Power
 TARGET_TAP_TO_WAKE_NODE := "/sys/devices/virtual/input/clearpad/wakeup_gesture"
+# The QTI power HAL reads the node from a Soong config variable; TARGET_TAP_TO_WAKE_NODE alone
+# no longer reaches it, so double-tap-to-wake did nothing
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/devices/virtual/input/clearpad/wakeup_gesture)
 
 # SELinux
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy

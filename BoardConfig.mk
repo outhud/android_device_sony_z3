@@ -29,6 +29,10 @@ TARGET_OTA_ASSERT_DEVICE := z3,leo,D6603,D6653
 # Kernel properties
 TARGET_KERNEL_CONFIG := lineageos_shinano_leo_defconfig
 
+# Keep the early /dev nodes used by init_sony when loading FOTAKernel.
+# Repacking BOOT/RAMDISK for the OTA omits them on devices without init_boot.
+BOARD_COPY_BOOT_IMAGE_TO_TARGET_FILES := true
+
 # Partition information
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2671771648
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 12656294912

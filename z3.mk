@@ -45,6 +45,7 @@ include $(LOCAL_PATH)/system_prop.mk
 
 # Recovery
 PRODUCT_PACKAGES += \
+    android.hardware.health@2.1-impl.recovery \
     logo.rle
 
 # Sensors
